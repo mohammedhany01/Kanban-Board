@@ -1,6 +1,6 @@
 # Kanban Board
 
-![Kanban-Board live site](https://github.com/user-attachments/assets/b15e1ba0-1cfe-4677-9046-797ac5b24c7b)
+![Kanban-Board live site](https://github.com/user-attachments/assets/d8e68bb3-5dda-4d5d-815d-278417061cc4)
 
 **Live demo:** https://kanban-board-zerox.vercel.app
 
