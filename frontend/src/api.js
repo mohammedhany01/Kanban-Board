@@ -1,7 +1,10 @@
 import axios from 'axios'
 
+// Set VITE_API_URL (e.g. https://your-api.onrender.com/api) when building for production.
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
+
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: API_URL,
 })
 
 api.interceptors.request.use((config) => {
@@ -19,7 +22,7 @@ api.interceptors.response.use(
       const refresh = localStorage.getItem('refresh')
       if (refresh) {
         try {
-          const { data } = await axios.post('http://localhost:8000/api/auth/refresh/', { refresh })
+          const { data } = await axios.post(`${API_URL}/auth/refresh/`, { refresh })
           localStorage.setItem('access', data.access)
           original.headers.Authorization = `Bearer ${data.access}`
           return api(original)
