@@ -1,5 +1,9 @@
 # Kanban Board
 
+![Kanban-Board live site](https://github.com/user-attachments/assets/b15e1ba0-1cfe-4677-9046-797ac5b24c7b)
+
+**Live demo:** https://kanban-board-zerox.vercel.app
+
 A Trello-style task board. Every user signs up, creates boards, and drags cards between columns. Full-stack: Django REST Framework API with JWT auth, and a React (Vite) frontend.
 
 ## Features
