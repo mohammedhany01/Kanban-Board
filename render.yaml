@@ -1,0 +1,27 @@
+databases:
+  - name: kanban-db
+    plan: free
+    databaseName: kanban
+    user: kanban
+
+services:
+  - type: web
+    name: kanban-board-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: bash build.sh
+    startCommand: gunicorn kanban_backend.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: kanban_backend.settings_prod
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://kanban-board-zerox.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kanban-db
+          property: connectionString
