@@ -29,6 +29,11 @@ DATABASES = {
     )
 }
 
+# The free Render Postgres plan allows one database per account, so each app
+# keeps its tables in its own schema inside it.
+DB_SCHEMA = os.environ.get("DB_SCHEMA", "kanban")
+DATABASES["default"].setdefault("OPTIONS", {})["options"] = f"-c search_path={DB_SCHEMA}"
+
 # Comma separated list of frontend origins, e.g. https://kanban-board.vercel.app
 CORS_ALLOWED_ORIGINS = [
     o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()
